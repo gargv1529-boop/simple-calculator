@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="main-headline">Calculator</h1>
+        <div class="calculator-wrapper">
+            <div class="calculator-header">
+                <h1>CALC</h1>
+                <div class="theme-toggle">
+                    <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+                </div>
+            </div>
+            
+            <div class="display-section">
+                <div class="history" id="history">0</div>
+                <input type="text" id="display" class="display" readonly>
+            </div>
+
+            <div class="buttons-grid">
+                <div class="row">
+                    <button class="btn special-btn" onclick="clearDisplay()">
+                        <span class="btn-icon">⌫</span>
+                        <span class="btn-label">Clear</span>
+                    </button>
+                    <button class="btn special-btn" onclick="toggleSign()">
+                        <span class="btn-icon">±</span>
+                        <span class="btn-label">Sign</span>
+                    </button>
+                    <button class="btn special-btn" onclick="appendOperator('%')">
+                        <span class="btn-icon">%</span>
+                        <span class="btn-label">Mod</span>
+                    </button>
+                    <button class="btn operator-btn" onclick="appendOperator('÷')">
+                        <span class="btn-icon">÷</span>
+                    </button>
+                </div>
+
+                <div class="row">
+                    <button class="btn number-btn" onclick="appendNumber('7')">7</button>
+                    <button class="btn number-btn" onclick="appendNumber('8')">8</button>
+                    <button class="btn number-btn" onclick="appendNumber('9')">9</button>
+                    <button class="btn operator-btn" onclick="appendOperator('×')">
+                        <span class="btn-icon">×</span>
+                    </button>
+                </div>
+
+                <div class="row">
+                    <button class="btn number-btn" onclick="appendNumber('4')">4</button>
+                    <button class="btn number-btn" onclick="appendNumber('5')">5</button>
+                    <button class="btn number-btn" onclick="appendNumber('6')">6</button>
+                    <button class="btn operator-btn" onclick="appendOperator('-')">
+                        <span class="btn-icon">−</span>
+                    </button>
+                </div>
+
+                <div class="row">
+                    <button class="btn number-btn" onclick="appendNumber('1')">1</button>
+                    <button class="btn number-btn" onclick="appendNumber('2')">2</button>
+                    <button class="btn number-btn" onclick="appendNumber('3')">3</button>
+                    <button class="btn operator-btn" onclick="appendOperator('+')">
+                        <span class="btn-icon">+</span>
+                    </button>
+                </div>
+
+                <div class="row">
+                    <button class="btn number-btn zero-btn" onclick="appendNumber('0')">0</button>
+                    <button class="btn number-btn" onclick="appendNumber('.')">.</button>
+                    <button class="btn equals-btn" onclick="calculate()">
+                        <span class="btn-icon">=</span>
+                    </button>
+                </div>
+
+                <div class="row">
+                    <button class="btn advanced-btn" onclick="appendFunction('sqrt')">
+                        <span class="btn-label">√</span>
+                    </button>
+                    <button class="btn advanced-btn" onclick="appendFunction('square')">
+                        <span class="btn-label">x²</span>
+                    </button>
+                    <button class="btn advanced-btn" onclick="appendFunction('reciprocal')">
+                        <span class="btn-label">1/x</span>
+                    </button>
+                    <button class="btn special-btn" onclick="deleteLast()">
+                        <span class="btn-icon">⌬</span>
+                        <span class="btn-label">Del</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="history-panel">
+                <h3>History</h3>
+                <div id="historyList" class="history-list"></div>
+                <button class="clear-history-btn" onclick="clearHistory()">Clear History</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
